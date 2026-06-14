@@ -6,12 +6,18 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title: string;
   description?: string;
+  image?: string;
 }
 
 const {
   title,
   description = '地域の総合フィットネスジム。体験・見学受付中。',
+  image = '/images/hero-poster.jpg',
 } = Astro.props;
+
+// 絶対URL（canonical / OGP 用）。Astro.site（astro.config の site）を基準に生成。
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
 ---
 
 <!doctype html>
@@ -22,6 +28,16 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- OGP / Twitter Card（SNSシェア時の見栄え） -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FIT BASE" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <!-- Web フォント（Poppins=見出し / Noto Sans JP=本文）。
          preconnect で取得を先取りして表示を速くする。 -->
