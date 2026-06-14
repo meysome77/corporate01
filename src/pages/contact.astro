@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+
+const inputClass =
+  'mt-2 w-full rounded-xl border border-border bg-base px-4 py-3 text-lg text-ink outline-none transition focus:border-blue-deep focus:ring-2 focus:ring-blue-deep/30';
+---
+
+<BaseLayout
+  title="お問い合わせ | FIT BASE"
+  description="FIT BASE へのご質問・ご相談はこちらのフォームから。"
+>
+  <PageHeader
+    eyebrow="Contact"
+    title="お問い合わせ"
+    description="ご質問・ご見学のご相談など、お気軽にお寄せください。"
+  />
+
+  <section class="mx-auto max-w-2xl px-6 py-16">
+    <div id="view-input">
+      <p class="text-lg leading-relaxed text-ink-soft">
+        <span class="font-semibold text-red-600">＊必須</span> の項目をご入力のうえ、送信してください。
+        体験のお申し込みは <a href="/trial" class="font-semibold text-blue-deep hover:underline">こちら</a> から承ります。
+      </p>
+
+      <form id="contact-form" class="mt-8 space-y-6" novalidate>
+        <!-- お名前 -->
+        <div>
+          <label for="name" class="block text-base font-semibold text-ink">
+            お名前 <span class="font-semibold text-red-600">＊必須</span>
+          </label>
+          <input id="name" name="name" type="text" required autocomplete="name" placeholder="山田 太郎" class={inputClass} />
+          <p class="mt-1 text-sm text-red-600" data-error-for="name" hidden>お名前を入力してください。</p>
+        </div>
+
+        <!-- メールアドレス -->
+        <div>
+          <label for="email" class="block text-base font-semibold text-ink">
+            メールアドレス <span class="font-semibold text-red-600">＊必須</span>
+          </label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="example@email.com" class={inputClass} />
+          <p class="mt-1 text-sm text-ink-soft">ご入力のアドレスへ確認メールをお送りします。</p>
+          <p class="mt-1 text-sm text-red-600" data-error-for="email" hidden>メールアドレスを正しく入力してください。</p>
+        </div>
+
+        <!-- 電話番号（任意） -->
+        <div>
+          <label for="tel" class="block text-base font-semibold text-ink">
+            電話番号 <span class="font-normal text-ink-soft">（任意）</span>
+          </label>
+          <input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09012345678" class={inputClass} />
+        </div>
+
+        <!-- お問い合わせ内容 -->
+        <div>
+          <label for="message" class="block text-base font-semibold text-ink">
+            お問い合わせ内容 <span class="font-semibold text-red-600">＊必須</span>
+          </label>
+          <textarea id="message" name="message" rows="6" placeholder="ご質問・ご相談内容をご記入ください。" class={inputClass}></textarea>
+          <p class="mt-1 text-sm text-red-600" data-error-for="message" hidden>お問い合わせ内容を入力してください。</p>
+        </div>
+
+        <button type="submit" class="w-full rounded-full bg-blue-deep px-8 py-4 text-lg font-semibold text-white transition hover:opacity-90">
+          送信する
+        </button>
+      </form>
+    </div>
+
+    <!-- 送信完了パネル -->
+    <div id="contact-success" role="status" aria-live="polite" hidden class="rounded-2xl border border-green-deep bg-green-tint p-8 text-center">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-deep text-3xl text-white">
+        ✓
+      </div>
+      <h2 class="mt-4 font-display text-2xl font-bold text-ink">お問い合わせを受け付けました</h2>
+      <p class="mt-3 text-ink-soft">
+        ご入力のメールアドレスに確認メールをお送りします。<br />担当者より追ってご連絡いたします。
+      </p>
+      <a href="/" class="mt-6 inline-block rounded-full bg-blue-deep px-6 py-3 font-semibold text-white transition hover:opacity-90">
+        トップへ戻る
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { actions } from 'astro:actions';
+
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  const viewInput = document.getElementById('view-input') as HTMLElement | null;
+  const success = document.getElementById('contact-success') as HTMLElement | null;
+  const STORAGE_KEY = 'contact-form-draft';
+  const fields = ['name', 'email', 'tel', 'message'];
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const getField = (name: string) =>
+    (form?.elements.namedItem(name) as
+      | HTMLInputElement
+      | HTMLTextAreaElement
+      | null) ?? null;
+  const val = (name: string) => (getField(name)?.value || '').trim();
+
+  // 電話番号: 全角→半角（入力中）＋ハイフン整形（離脱時）
+  const telInput = getField('tel') as HTMLInputElement | null;
+  const toHalfWidth = (s: string) =>
+    s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+  telInput?.addEventListener('input', () => {
+    const pos = telInput.selectionStart;
+    const conv = toHalfWidth(telInput.value);
+    if (conv !== telInput.value) {
+      telInput.value = conv;
+      if (pos !== null) telInput.setSelectionRange(pos, pos);
+    }
+  });
+  const formatTel = (s: string) => {
+    const d = toHalfWidth(s).replace(/[^0-9]/g, '');
+    if (d.length === 11) return d.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3');
+    if (d.length === 10) return d.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3');
+    return toHalfWidth(s);
+  };
+  telInput?.addEventListener('blur', () => {
+    if (telInput.value.trim()) telInput.value = formatTel(telInput.value);
+  });
+
+  // 入力内容の自動保存
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    fields.forEach((n) => {
+      const el = getField(n);
+      if (el && saved[n]) el.value = saved[n];
+    });
+  } catch {}
+  form?.addEventListener('input', () => {
+    const obj: Record<string, string> = {};
+    fields.forEach((n) => {
+      const el = getField(n);
+      if (el) obj[n] = el.value;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+  });
+
+  // エラー表示
+  const setError = (name: string, show: boolean) => {
+    const msg = form?.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+    const field = getField(name);
+    if (msg) msg.hidden = !show;
+    if (field) {
+      field.classList.toggle('border-red-500', show);
+      field.setAttribute('aria-invalid', String(show));
+    }
+  };
+  const validateField = (name: string) => {
+    if (name === 'email') {
+      const v = val('email');
+      setError('email', !v || !emailRe.test(v));
+    } else {
+      setError(name, !val(name));
+    }
+  };
+
+  // リアルタイム検証
+  ['name', 'email', 'message'].forEach((n) => {
+    getField(n)?.addEventListener('blur', () => validateField(n));
+  });
+
+  // 送信
+  form?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    let ok = true;
+    setError('name', !val('name'));
+    if (!val('name')) ok = false;
+    const email = val('email');
+    const emailInvalid = !email || !emailRe.test(email);
+    setError('email', emailInvalid);
+    if (emailInvalid) ok = false;
+    setError('message', !val('message'));
+    if (!val('message')) ok = false;
+
+    if (!ok) {
+      const firstError = form.querySelector<HTMLElement>('.border-red-500');
+      firstError?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      firstError?.focus();
+      return;
+    }
+
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = '送信中…';
+      btn.classList.add('opacity-60');
+    }
+
+    const { error } = await actions.contact(new FormData(form));
+
+    if (error) {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = '送信する';
+        btn.classList.remove('opacity-60');
+      }
+      alert('送信に失敗しました。お手数ですが入力内容をご確認のうえ、もう一度お試しください。');
+      return;
+    }
+
+    localStorage.removeItem(STORAGE_KEY);
+    if (viewInput) viewInput.hidden = true;
+    if (success) {
+      success.hidden = false;
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  });
+</script>

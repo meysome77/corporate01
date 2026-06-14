@@ -58,4 +58,40 @@ export const server = {
       return { ok: true };
     },
   }),
+
+  // お問い合わせ（/contact）。trial と同じ仕組みの簡易版。
+  contact: defineAction({
+    accept: 'form',
+    input: z.object({
+      name: z.string().trim().min(1, 'お名前を入力してください'),
+      email: z.string().trim().email('メールアドレスを正しく入力してください'),
+      tel: z.string().trim().optional(),
+      message: z.string().trim().min(1, 'お問い合わせ内容を入力してください'),
+    }),
+    handler: async (input) => {
+      console.log('✉️ お問い合わせを受信しました:', input);
+
+      try {
+        await resend.emails.send({
+          from: 'FIT BASE <onboarding@resend.dev>',
+          to: input.email,
+          subject: '【FIT BASE】お問い合わせを受け付けました',
+          html: `
+            <div style="font-family: sans-serif; line-height: 1.7; color: #3d3b36;">
+              <p>${esc(input.name)} 様</p>
+              <p>このたびは FIT BASE へお問い合わせいただき、ありがとうございます。<br/>
+              以下の内容で受け付けました。担当者より追ってご連絡いたします。</p>
+              <div style="margin:16px 0; padding:12px 16px; background:#f3efe6; border-radius:8px; white-space:pre-wrap;">${esc(input.message)}</div>
+              <p style="margin-top:24px; color:#6b675e;">— FIT BASE</p>
+            </div>
+          `,
+        });
+        console.log('✅ お問い合わせ確認メールを送信しました →', input.email);
+      } catch (e) {
+        console.error('⚠️ 確認メール送信に失敗:', e);
+      }
+
+      return { ok: true };
+    },
+  }),
 };
