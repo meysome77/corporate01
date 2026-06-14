@@ -31,8 +31,8 @@ const isActive = (href: string) =>
       <span class="text-blue-deep">FIT</span> BASE
     </a>
 
-    <!-- デスクトップ用ナビ（md 以上で表示） -->
-    <nav class="hidden items-center gap-6 md:flex">
+    <!-- デスクトップ用ナビ（lg 以上で表示） -->
+    <nav class="hidden items-center gap-6 lg:flex">
       {
         nav.map((item) => (
           <a
@@ -56,8 +56,8 @@ const isActive = (href: string) =>
       </a>
     </nav>
 
-    <!-- モバイル用メニュー（md 未満で表示 / JS なしの details で開閉） -->
-    <details class="relative md:hidden">
+    <!-- モバイル用メニュー（lg 未満で表示 / JS なしの details で開閉） -->
+    <details class="relative lg:hidden">
       <summary
         class="flex cursor-pointer list-none items-center rounded-lg p-2 text-ink [&::-webkit-details-marker]:hidden"
         aria-label="メニューを開く"
