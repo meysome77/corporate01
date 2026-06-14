@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const programs = [
+  {
+    name: 'スタジオレッスン',
+    tag: 'GROUP',
+    accent: 'blue',
+    desc: 'ヨガ・エアロビクス・ダンス・ピラティスなど、週50本以上のグループレッスン。インストラクターと一緒だから続けやすい。',
+    items: ['ヨガ / ピラティス', 'エアロビクス', 'ダンス系', '体幹トレーニング'],
+    target: '運動初心者〜上級者まで',
+  },
+  {
+    name: 'マシンジム',
+    tag: 'GYM',
+    accent: 'green',
+    desc: '有酸素マシンから筋力トレーニングマシンまで充実。自分のペースで黙々と取り組めます。使い方はスタッフがサポート。',
+    items: ['ランニング / バイク', 'フリーウェイト', '筋力マシン各種', '初回マシン説明あり'],
+    target: '自分のペースで進めたい方',
+  },
+  {
+    name: 'パーソナルトレーニング',
+    tag: '1 on 1',
+    accent: 'blue',
+    desc: '専属トレーナーがマンツーマンで指導。目標設定から食事のアドバイスまで、最短距離で結果を目指します。',
+    items: ['完全マンツーマン', '目標別プログラム', '食事アドバイス', '体組成測定'],
+    target: '本気で結果を出したい方',
+  },
+  {
+    name: 'プール',
+    tag: 'POOL',
+    accent: 'green',
+    desc: '25m×4コースの室内プール。泳ぐのはもちろん、関節にやさしい水中運動も。泳げない方向けレッスンも充実。',
+    items: ['フリースイム', 'アクアビクス', '水泳レッスン', 'ジャグジー / サウナ'],
+    target: '全身運動・リハビリ目的にも',
+  },
+];
+---
+
+<BaseLayout
+  title="プログラム | FIT BASE"
+  description="スタジオレッスン・マシンジム・パーソナル・プールなど、FIT BASE の多彩なプログラム。"
+>
+  <PageHeader
+    eyebrow="Programs"
+    title="プログラム"
+    description="目的やレベルに合わせて自由に組み合わせ。あなたに合った続け方が見つかります。"
+  />
+
+  <section class="mx-auto max-w-5xl px-6 py-20">
+    <div class="space-y-8">
+      {
+        programs.map((p) => (
+          <div class="rounded-2xl border border-border bg-surface p-8 md:flex md:gap-8">
+            <div class="md:w-2/3">
+              <span
+                class:list={[
+                  'inline-block rounded-full px-3 py-1 text-xs font-semibold',
+                  p.accent === 'blue'
+                    ? 'bg-blue-tint text-blue-deep'
+                    : 'bg-green-tint text-green-deep',
+                ]}
+              >
+                {p.tag}
+              </span>
+              <h2 class="mt-4 font-display text-2xl font-bold text-ink">{p.name}</h2>
+              <p class="mt-3 leading-relaxed text-ink-soft">{p.desc}</p>
+              <p class="mt-4 text-sm text-ink-soft">
+                <span class="font-semibold text-ink">こんな方に：</span>
+                {p.target}
+              </p>
+            </div>
+            <div class="mt-6 md:mt-0 md:w-1/3">
+              <ul class="space-y-2 rounded-xl bg-base p-5">
+                {p.items.map((item) => (
+                  <li class="flex items-center gap-2 text-sm text-ink">
+                    <span class="text-green-deep">✓</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

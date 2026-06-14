@@ -1,0 +1,28 @@
+---
+// 各ページ上部の共通見出し帯。eyebrow / title / description を受け取る。
+interface Props {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+}
+const { eyebrow, title, description } = Astro.props;
+---
+
+<section class="border-b border-border bg-surface">
+  <div class="mx-auto max-w-6xl px-6 py-16 text-center">
+    {
+      eyebrow && (
+        <p class="font-display text-sm font-semibold uppercase tracking-widest text-blue-deep">
+          {eyebrow}
+        </p>
+      )
+    }
+    <h1 class="mt-3 font-display text-4xl font-bold text-ink">{title}</h1>
+    <div class="mx-auto mt-4 h-1 w-12 rounded-full bg-green-deep"></div>
+    {
+      description && (
+        <p class="mx-auto mt-5 max-w-2xl text-lg text-ink-soft">{description}</p>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const features = [
+  { icon: '🏛️', title: '地域に根ざして20年', desc: 'この街で長く愛されてきた、顔の見えるフィットネスクラブです。', accent: 'blue' },
+  { icon: '🤝', title: '一人ひとりに伴走', desc: '目標も体力もみんな違う。あなたのペースに寄り添います。', accent: 'green' },
+  { icon: '🌿', title: '通いたくなる空間', desc: '清潔で開放的なフロア。運動のあとはゆったりくつろげます。', accent: 'blue' },
+];
+
+// 基本情報（NAP = 名称・住所・電話）。ローカルSEOの基礎。
+const info = [
+  { label: '名称', value: 'FIT BASE（フィットベース）' },
+  { label: '住所', value: '〒000-0000 ○○県○○市みなと町1-2-3' },
+  { label: '電話', value: '000-000-0000' },
+  { label: '営業時間', value: '平日 7:00–23:00 / 土日祝 9:00–20:00' },
+  { label: '定休日', value: '毎月第3月曜' },
+  { label: '駐車場', value: '50台（無料）' },
+];
+---
+
+<BaseLayout
+  title="クラブ紹介 | FIT BASE"
+  description="地域に根ざした総合フィットネスクラブ FIT BASE のクラブ紹介・基本情報。"
+>
+  <PageHeader
+    eyebrow="About"
+    title="クラブ紹介"
+    description="体を動かす習慣を、地域のみなさんの毎日に。FIT BASE のことをご紹介します。"
+  />
+
+  <!-- 理念 -->
+  <section class="mx-auto max-w-3xl px-6 py-20 text-center">
+    <h2 class="font-display text-3xl font-bold text-ink">
+      地域の毎日に、<br />健康という習慣を。
+    </h2>
+    <p class="mt-6 text-lg leading-relaxed text-ink-soft">
+      私たちは「がんばりすぎず、長く続けられること」を大切にしています。<br />
+      特別な人のためではなく、ここに暮らすすべての人のためのフィットネス。<br />
+      はじめの一歩を、いつでも気軽に踏み出せる場所でありたいと考えています。
+    </p>
+  </section>
+
+  <!-- 特徴 -->
+  <section class="bg-green-tint">
+    <div class="mx-auto max-w-6xl px-6 py-20">
+      <h2 class="text-center font-display text-3xl font-bold text-ink">
+        FIT BASE の特徴
+      </h2>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          features.map((f) => (
+            <div class="rounded-2xl border border-border bg-base p-8">
+              <div
+                class:list={[
+                  'flex h-14 w-14 items-center justify-center rounded-full text-2xl',
+                  f.accent === 'blue' ? 'bg-blue-tint' : 'bg-green-tint',
+                ]}
+              >
+                {f.icon}
+              </div>
+              <h3 class="mt-5 font-display text-xl font-bold text-ink">{f.title}</h3>
+              <p class="mt-2 text-ink-soft">{f.desc}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 基本情報（NAP） -->
+  <section class="mx-auto max-w-3xl px-6 py-20">
+    <h2 class="text-center font-display text-3xl font-bold text-ink">基本情報</h2>
+    <dl class="mt-10 divide-y divide-border overflow-hidden rounded-2xl border border-border">
+      {
+        info.map((row, i) => (
+          <div class:list={['flex gap-4 px-6 py-4', i % 2 === 0 ? 'bg-surface' : '']}>
+            <dt class="w-28 shrink-0 font-semibold text-ink">{row.label}</dt>
+            <dd class="text-ink-soft">{row.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <p class="mt-6 text-center text-sm text-ink-soft">
+      アクセス・地図は <a href="/access" class="font-semibold text-blue-deep hover:underline">アクセスページ</a> をご覧ください。
+    </p>
+  </section>
+
+  <CtaBand />
+</BaseLayout>

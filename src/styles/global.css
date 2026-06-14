@@ -19,12 +19,12 @@
   /* --- アクセント: 薄い青 --- */
   --color-blue: #8cb7d6; /* 淡い青（面・装飾用） */
   --color-blue-deep: #4f8bb3; /* ボタン等。白文字が読めるよう濃いめ */
-  --color-blue-tint: #e7f0f6; /* ごく薄い青の背景 */
+  --color-blue-tint: #d6e7f3; /* 薄い青の背景（はっきりめ） */
 
   /* --- アクセント: 薄い緑 --- */
-  --color-green: #9dc6a6; /* 淡い緑 */
-  --color-green-deep: #5d9a6c; /* ボタン等。白文字用に濃いめ */
-  --color-green-tint: #e8f1e9; /* ごく薄い緑の背景 */
+  --color-green: #8cc098; /* 淡い緑（少し色味を強めに） */
+  --color-green-deep: #4f9560; /* ボタン等。白文字用に濃いめ */
+  --color-green-tint: #d2ecd9; /* 薄い緑の背景（はっきりめ） */
 
   /* --- フォント --- */
   --font-sans: "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
