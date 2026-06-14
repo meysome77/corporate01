@@ -1,0 +1,319 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// 体験で選べるプログラム（select の選択肢）
+const programs = [
+  'スタジオレッスン',
+  'マシンジム',
+  'パーソナル',
+  'プール',
+  'まだ決めていない',
+];
+
+// 希望日の最小値（今日）。過去の日付を選べないようにする。
+const now = new Date();
+const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+
+// 入力欄の共通クラス（重複を避けて一箇所で管理）
+const inputClass =
+  'mt-2 w-full rounded-xl border border-border bg-base px-4 py-3 text-lg text-ink outline-none transition focus:border-blue-deep focus:ring-2 focus:ring-blue-deep/30';
+---
+
+<BaseLayout
+  title="無料体験のお申し込み | FIT BASE"
+  description="FIT BASE の無料体験お申し込みフォーム。所要60分・手ぶらでOK。"
+>
+  <section class="mx-auto max-w-2xl px-6 py-16">
+    <!-- ============ 入力ビュー ============ -->
+    <div id="view-input">
+      <p class="font-display text-sm font-semibold uppercase tracking-widest text-blue-deep">
+        Free Trial
+      </p>
+      <h1 class="mt-3 font-display text-3xl font-bold text-ink md:text-4xl">
+        無料体験のお申し込み
+      </h1>
+      <p class="mt-4 text-lg leading-relaxed text-ink-soft">
+        所要60分・手ぶらでOK（ウェア・シューズ無料貸出）。<br />
+        下のフォームにご記入ください。<span class="font-semibold text-red-600">＊必須</span> の項目は必ずご入力ください。
+      </p>
+
+      <form id="trial-form" class="mt-10 space-y-6" novalidate>
+        <!-- お名前 -->
+        <div>
+          <label for="name" class="block text-base font-semibold text-ink">
+            お名前 <span class="font-semibold text-red-600">＊必須</span>
+          </label>
+          <input id="name" name="name" type="text" required autocomplete="name" placeholder="山田 太郎" class={inputClass} />
+          <p class="mt-1 text-sm text-red-600" data-error-for="name" hidden>お名前を入力してください。</p>
+        </div>
+
+        <!-- メールアドレス（必須に変更） -->
+        <div>
+          <label for="email" class="block text-base font-semibold text-ink">
+            メールアドレス <span class="font-semibold text-red-600">＊必須</span>
+          </label>
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="example@email.com" class={inputClass} />
+          <p class="mt-1 text-sm text-ink-soft">ご入力のアドレスへ確認メールをお送りします。</p>
+          <p class="mt-1 text-sm text-red-600" data-error-for="email" hidden>メールアドレスを正しく入力してください。</p>
+        </div>
+
+        <!-- 電話番号（任意に変更） -->
+        <div>
+          <label for="tel" class="block text-base font-semibold text-ink">
+            電話番号 <span class="font-normal text-ink-soft">（任意）</span>
+          </label>
+          <input id="tel" name="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="09012345678" class={inputClass} />
+          <p class="mt-1 text-sm text-ink-soft">数字で入力すると自動でハイフンが入ります（例: 090-1234-5678）。</p>
+        </div>
+
+        <!-- ご希望日 -->
+        <div>
+          <label for="date" class="block text-base font-semibold text-ink">
+            ご希望日 <span class="font-semibold text-red-600">＊必須</span>
+          </label>
+          <input id="date" name="date" type="date" required min={today} class={inputClass} />
+          <p class="mt-1 text-sm text-red-600" data-error-for="date" hidden>ご希望日を選択してください。</p>
+        </div>
+
+        <!-- 体験したいプログラム（任意） -->
+        <div>
+          <label for="program" class="block text-base font-semibold text-ink">
+            体験したいプログラム <span class="font-normal text-ink-soft">（任意）</span>
+          </label>
+          <select id="program" name="program" class={inputClass}>
+            <option value="">選んでください</option>
+            {programs.map((p) => <option value={p}>{p}</option>)}
+          </select>
+        </div>
+
+        <!-- ご連絡事項（任意） -->
+        <div>
+          <label for="note" class="block text-base font-semibold text-ink">
+            ご連絡事項 <span class="font-normal text-ink-soft">（任意）</span>
+          </label>
+          <textarea id="note" name="note" rows="4" placeholder="ご質問・ご要望があればご記入ください。" class={inputClass}></textarea>
+        </div>
+
+        <button type="submit" class="w-full rounded-full bg-blue-deep px-8 py-4 text-lg font-semibold text-white transition hover:opacity-90">
+          入力内容を確認する
+        </button>
+      </form>
+    </div>
+
+    <!-- ============ 確認ビュー ============ -->
+    <div id="view-confirm" hidden>
+      <p class="font-display text-sm font-semibold uppercase tracking-widest text-green-deep">
+        Confirm
+      </p>
+      <h2 class="mt-3 font-display text-3xl font-bold text-ink">入力内容の確認</h2>
+      <p class="mt-4 text-ink-soft">
+        以下の内容で送信します。よろしければ「送信する」を押してください。
+      </p>
+
+      <dl class="mt-8 divide-y divide-border overflow-hidden rounded-2xl border border-border">
+        <div class="flex gap-4 bg-surface px-5 py-4">
+          <dt class="w-28 shrink-0 font-semibold text-ink">お名前</dt>
+          <dd class="text-ink-soft" data-confirm="name"></dd>
+        </div>
+        <div class="flex gap-4 px-5 py-4">
+          <dt class="w-28 shrink-0 font-semibold text-ink">メール</dt>
+          <dd class="break-all text-ink-soft" data-confirm="email"></dd>
+        </div>
+        <div class="flex gap-4 bg-surface px-5 py-4">
+          <dt class="w-28 shrink-0 font-semibold text-ink">電話番号</dt>
+          <dd class="text-ink-soft" data-confirm="tel"></dd>
+        </div>
+        <div class="flex gap-4 px-5 py-4">
+          <dt class="w-28 shrink-0 font-semibold text-ink">ご希望日</dt>
+          <dd class="text-ink-soft" data-confirm="date"></dd>
+        </div>
+        <div class="flex gap-4 bg-surface px-5 py-4">
+          <dt class="w-28 shrink-0 font-semibold text-ink">プログラム</dt>
+          <dd class="text-ink-soft" data-confirm="program"></dd>
+        </div>
+        <div class="flex gap-4 px-5 py-4">
+          <dt class="w-28 shrink-0 font-semibold text-ink">ご連絡事項</dt>
+          <dd class="whitespace-pre-wrap text-ink-soft" data-confirm="note"></dd>
+        </div>
+      </dl>
+
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row-reverse">
+        <button id="send-btn" type="button" class="rounded-full bg-blue-deep px-8 py-4 text-lg font-semibold text-white transition hover:opacity-90 sm:flex-1">
+          この内容で送信する
+        </button>
+        <button id="back-btn" type="button" class="rounded-full border border-border bg-surface px-8 py-4 text-lg font-semibold text-ink transition hover:bg-blue-tint sm:flex-1">
+          修正する
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ 完了ビュー ============ -->
+    <div id="trial-success" role="status" aria-live="polite" hidden class="rounded-2xl border border-green-deep bg-green-tint p-8 text-center">
+      <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-deep text-3xl text-white">
+        ✓
+      </div>
+      <h2 class="mt-4 font-display text-2xl font-bold text-ink">お申し込みを受け付けました</h2>
+      <p class="mt-3 text-ink-soft">
+        ご入力のメールアドレスに確認メールをお送りします。<br />担当者より日程確認のご連絡をいたします。
+      </p>
+      <a href="/" class="mt-6 inline-block rounded-full bg-blue-deep px-6 py-3 font-semibold text-white transition hover:opacity-90">
+        トップへ戻る
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Step A: 入力 → 確認 → 完了 の3画面を1ページ内で切り替える。
+  const form = document.getElementById('trial-form') as HTMLFormElement | null;
+  const viewInput = document.getElementById('view-input') as HTMLElement | null;
+  const viewConfirm = document.getElementById('view-confirm') as HTMLElement | null;
+  const success = document.getElementById('trial-success') as HTMLElement | null;
+  const STORAGE_KEY = 'trial-form-draft';
+  const fields = ['name', 'email', 'tel', 'date', 'program', 'note'];
+  const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  const getField = (name: string) =>
+    (form?.elements.namedItem(name) as
+      | HTMLInputElement
+      | HTMLSelectElement
+      | HTMLTextAreaElement
+      | null) ?? null;
+
+  const val = (name: string) => (getField(name)?.value || '').trim();
+
+  // --- 電話番号: 全角→半角（入力中）---
+  const telInput = getField('tel') as HTMLInputElement | null;
+  const toHalfWidth = (s: string) =>
+    s.replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0xfee0));
+  telInput?.addEventListener('input', () => {
+    const pos = telInput.selectionStart;
+    const converted = toHalfWidth(telInput.value);
+    if (converted !== telInput.value) {
+      telInput.value = converted;
+      if (pos !== null) telInput.setSelectionRange(pos, pos);
+    }
+  });
+  // --- 電話番号: 入力欄を離れたらハイフンを自動整形 ---
+  const formatTel = (s: string) => {
+    const d = toHalfWidth(s).replace(/[^0-9]/g, '');
+    if (d.length === 11) return d.replace(/(\d{3})(\d{4})(\d{4})/, '$1-$2-$3'); // 携帯
+    if (d.length === 10) return d.replace(/(\d{3})(\d{3})(\d{4})/, '$1-$2-$3'); // 10桁(簡易)
+    return toHalfWidth(s);
+  };
+  telInput?.addEventListener('blur', () => {
+    if (telInput.value.trim()) telInput.value = formatTel(telInput.value);
+  });
+
+  // --- 入力内容の自動保存（リロードしても消えない）---
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    fields.forEach((n) => {
+      const el = getField(n);
+      if (el && saved[n]) el.value = saved[n];
+    });
+  } catch {}
+  form?.addEventListener('input', () => {
+    const obj: Record<string, string> = {};
+    fields.forEach((n) => {
+      const el = getField(n);
+      if (el) obj[n] = el.value;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(obj));
+  });
+
+  // --- エラー表示 ---
+  const setError = (name: string, show: boolean) => {
+    const msg = form?.querySelector<HTMLElement>(`[data-error-for="${name}"]`);
+    const field = getField(name);
+    if (msg) msg.hidden = !show;
+    if (field) {
+      field.classList.toggle('border-red-500', show);
+      field.setAttribute('aria-invalid', String(show));
+    }
+  };
+
+  // 必須: name / email / date。email は形式もチェック。tel は任意。
+  const validateField = (name: string) => {
+    if (name === 'email') {
+      const v = val('email');
+      setError('email', !v || !emailRe.test(v));
+    } else {
+      setError(name, !val(name));
+    }
+  };
+
+  // --- リアルタイム検証（欄を離れた瞬間）---
+  ['name', 'email', 'date'].forEach((n) => {
+    getField(n)?.addEventListener('blur', () => validateField(n));
+  });
+
+  // --- 「入力内容を確認する」: 検証して確認ビューへ ---
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    let ok = true;
+    setError('name', !val('name'));
+    if (!val('name')) ok = false;
+    const email = val('email');
+    const emailInvalid = !email || !emailRe.test(email);
+    setError('email', emailInvalid);
+    if (emailInvalid) ok = false;
+    setError('date', !val('date'));
+    if (!val('date')) ok = false;
+
+    if (!ok) {
+      const firstError = form.querySelector<HTMLElement>('.border-red-500');
+      firstError?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      firstError?.focus();
+      return;
+    }
+
+    // 確認ビューに値を流し込む
+    const placeholders: Record<string, string> = {
+      name: val('name'),
+      email: val('email'),
+      tel: val('tel') || '（未入力）',
+      date: val('date'),
+      program: val('program') || '（未選択）',
+      note: val('note') || '（未入力）',
+    };
+    Object.entries(placeholders).forEach(([k, v]) => {
+      const el = document.querySelector<HTMLElement>(`[data-confirm="${k}"]`);
+      if (el) el.textContent = v;
+    });
+
+    if (viewInput) viewInput.hidden = true;
+    if (viewConfirm) {
+      viewConfirm.hidden = false;
+      viewConfirm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  // --- 「修正する」: 入力ビューへ戻る ---
+  document.getElementById('back-btn')?.addEventListener('click', () => {
+    if (viewConfirm) viewConfirm.hidden = true;
+    if (viewInput) {
+      viewInput.hidden = false;
+      viewInput.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+
+  // --- 「送信する」: 二重送信防止 → 完了表示 ---
+  const sendBtn = document.getElementById('send-btn') as HTMLButtonElement | null;
+  sendBtn?.addEventListener('click', () => {
+    sendBtn.disabled = true;
+    sendBtn.textContent = '送信中…';
+    sendBtn.classList.add('opacity-60');
+
+    // Step A: 擬似送信（0.6秒後に完了）。Step B で実際のサーバー送信に置き換える。
+    window.setTimeout(() => {
+      localStorage.removeItem(STORAGE_KEY);
+      if (viewConfirm) viewConfirm.hidden = true;
+      if (success) {
+        success.hidden = false;
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 600);
+  });
+</script>

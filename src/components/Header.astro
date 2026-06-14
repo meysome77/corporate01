@@ -16,9 +16,9 @@ const isActive = (href: string) =>
   href === '/' ? current === '/' : current.startsWith(href);
 ---
 
-<header
-  class="sticky top-0 z-50 border-b border-border bg-base/90 backdrop-blur"
->
+<header class="sticky top-0 z-50 bg-base/95 shadow-sm backdrop-blur">
+  <!-- 決めた青×緑のアクセントライン（ヘッダーの存在感を強化） -->
+  <div class="h-1 w-full bg-gradient-to-r from-blue-deep to-green-deep"></div>
   <div
     class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4"
   >
@@ -27,7 +27,7 @@ const isActive = (href: string) =>
       href="/"
       class="font-display text-xl font-bold tracking-tight text-ink"
     >
-      FIT BASE
+      <span class="text-blue-deep">FIT</span> BASE
     </a>
 
     <!-- デスクトップ用ナビ（md 以上で表示） -->
@@ -36,8 +36,10 @@ const isActive = (href: string) =>
         nav.map((item) => (
           <a
             href={item.href}
-            class={`text-sm font-medium transition hover:text-blue-deep ${
-              isActive(item.href) ? 'text-blue-deep' : 'text-ink-soft'
+            class={`border-b-2 pb-1 text-sm font-medium transition hover:text-blue-deep ${
+              isActive(item.href)
+                ? 'border-blue-deep text-blue-deep'
+                : 'border-transparent text-ink-soft'
             }`}
             aria-current={isActive(item.href) ? 'page' : undefined}
           >
