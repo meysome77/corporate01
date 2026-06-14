@@ -164,7 +164,9 @@ const inputClass =
 </BaseLayout>
 
 <script>
-  // Step A: 入力 → 確認 → 完了 の3画面を1ページ内で切り替える。
+  import { actions } from 'astro:actions';
+
+  // 入力 → 確認 → 完了 の3画面を1ページ内で切り替える。
   const form = document.getElementById('trial-form') as HTMLFormElement | null;
   const viewInput = document.getElementById('view-input') as HTMLElement | null;
   const viewConfirm = document.getElementById('view-confirm') as HTMLElement | null;
@@ -301,19 +303,35 @@ const inputClass =
 
   // --- 「送信する」: 二重送信防止 → 完了表示 ---
   const sendBtn = document.getElementById('send-btn') as HTMLButtonElement | null;
-  sendBtn?.addEventListener('click', () => {
+  const resetSendBtn = () => {
+    if (!sendBtn) return;
+    sendBtn.disabled = false;
+    sendBtn.textContent = 'この内容で送信する';
+    sendBtn.classList.remove('opacity-60');
+  };
+
+  sendBtn?.addEventListener('click', async () => {
     sendBtn.disabled = true;
     sendBtn.textContent = '送信中…';
     sendBtn.classList.add('opacity-60');
 
-    // Step A: 擬似送信（0.6秒後に完了）。Step B で実際のサーバー送信に置き換える。
-    window.setTimeout(() => {
-      localStorage.removeItem(STORAGE_KEY);
-      if (viewConfirm) viewConfirm.hidden = true;
-      if (success) {
-        success.hidden = false;
-        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    }, 600);
+    // Step B: サーバー（Astro Action）へ送信する。
+    if (!form) return;
+    const { error } = await actions.trial(new FormData(form));
+
+    if (error) {
+      // サーバー側の検証エラーや通信失敗。ボタンを戻して知らせる。
+      resetSendBtn();
+      alert('送信に失敗しました。お手数ですが入力内容をご確認のうえ、もう一度お試しください。');
+      return;
+    }
+
+    // 送信成功 → 下書きを消して完了画面へ
+    localStorage.removeItem(STORAGE_KEY);
+    if (viewConfirm) viewConfirm.hidden = true;
+    if (success) {
+      success.hidden = false;
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
   });
 </script>
