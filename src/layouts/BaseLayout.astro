@@ -24,6 +24,10 @@ const ogImage = new URL(image, Astro.site);
 <html lang="ja">
   <head>
     <meta charset="utf-8" />
+    <script is:inline>
+      // JS が有効なときだけ .js を付ける（アニメは JS 有効時のみ動かすため）
+      document.documentElement.classList.add('js');
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
@@ -56,5 +60,23 @@ const ogImage = new URL(image, Astro.site);
       <slot />
     </div>
     <Footer />
+    <script>
+      // スクロールで画面に入った .reveal 要素をフェードイン表示する
+      const els = document.querySelectorAll('.reveal');
+      if (els.length) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                e.target.classList.add('is-visible');
+                io.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.1 },
+        );
+        els.forEach((el) => io.observe(el));
+      }
+    </script>
   </body>
 </html>

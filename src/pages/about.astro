@@ -18,6 +18,12 @@ const info = [
   { label: '定休日', value: '毎月第3月曜' },
   { label: '駐車場', value: '50台（無料）' },
 ];
+
+const trainers = [
+  { name: '田中 健一', role: 'スタジオ / ヨガ', emoji: '🧘' },
+  { name: '佐藤 美咲', role: 'パーソナル', emoji: '💪' },
+  { name: '鈴木 大輔', role: 'マシン / 筋力', emoji: '🏋️' },
+];
 ---
 
 <BaseLayout
@@ -66,6 +72,25 @@ const info = [
           ))
         }
       </div>
+    </div>
+  </section>
+
+  <!-- トレーナー紹介 -->
+  <section class="mx-auto max-w-6xl px-6 py-20">
+    <h2 class="text-center font-display text-3xl font-bold text-ink">トレーナー紹介</h2>
+    <div class="mx-auto mt-4 mb-12 h-1 w-12 rounded-full bg-green-deep"></div>
+    <div class="grid gap-6 sm:grid-cols-3">
+      {
+        trainers.map((t) => (
+          <div class="rounded-2xl border border-border bg-surface p-8 text-center">
+            <div class="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-green-tint text-5xl">
+              {t.emoji}
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-ink">{t.name}</h3>
+            <p class="mt-1 text-sm text-green-deep">{t.role}</p>
+          </div>
+        ))
+      }
     </div>
   </section>
 

@@ -1,0 +1,46 @@
+---
+// 構造化データ（JSON-LD）。
+// 検索エンジンに「どんなビジネスか」を機械が読める形で伝える。
+// LocalBusiness のサブタイプ HealthClub（フィットネスクラブ）を使用。
+// 値は Footer / about / access の NAP と一致させる（NAP統一）。
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'HealthClub',
+  name: 'FIT BASE',
+  description:
+    '地域に根ざした総合フィットネスクラブ。スタジオレッスン・マシンジム・パーソナル・プールを完備。',
+  url: 'https://fitbase.example.com',
+  telephone: '000-000-0000',
+  image: 'https://fitbase.example.com/images/hero-poster.jpg',
+  priceRange: '¥¥',
+  address: {
+    '@type': 'PostalAddress',
+    postalCode: '000-0000',
+    addressRegion: '○○県',
+    addressLocality: '○○市',
+    streetAddress: 'みなと町1-2-3',
+    addressCountry: 'JP',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: 35.6896,
+    longitude: 139.6917,
+  },
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '07:00',
+      closes: '23:00',
+    },
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Saturday', 'Sunday'],
+      opens: '09:00',
+      closes: '20:00',
+    },
+  ],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

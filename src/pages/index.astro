@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/Hero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import LocalBusinessSchema from '../components/LocalBusinessSchema.astro';
 
 // --- セクションで使うデータ（配列で持って map で描画する） ---
 // accent: 'blue' | 'green' でカードの差し色を切り替える
@@ -38,14 +39,21 @@ const plans = [
   { name: 'フルタイム', price: '9,800', note: '営業時間内いつでも利用可能', popular: true },
   { name: 'U-22', price: '5,800', note: '22歳以下限定 / 学生・若年層向け', popular: false },
 ];
+
+const voices = [
+  { name: 'M.S さん', role: '30代・会員歴1年', text: '運動が苦手でしたが、スタッフの方が親身にサポートしてくれて続けられています。体が軽くなりました。' },
+  { name: 'K.T さん', role: '40代・会員歴6ヶ月', text: '仕事帰りに通えるのが嬉しいです。プログラムが豊富で、飽きずに続けられています。' },
+  { name: 'Y.A さん', role: '20代・会員歴2年', text: 'パーソナルで目標だった体型に近づけました。一人では続かなかったと思います。' },
+];
 ---
 
 <BaseLayout title="FIT BASE | 地域とつながる総合フィットネス">
+  <LocalBusinessSchema />
   <Hero />
 
   <!-- 2. 選ばれる理由 -->
   <section class="mx-auto max-w-6xl px-6 py-20">
-    <div class="text-center">
+    <div class="reveal text-center">
       <p class="font-display text-sm font-semibold uppercase tracking-widest text-green-deep">
         Why FIT BASE
       </p>
@@ -161,6 +169,31 @@ const plans = [
       <a href="/pricing" class="text-sm font-semibold text-blue-deep hover:underline">
         料金の詳細を見る →
       </a>
+    </div>
+  </section>
+
+  <!-- 4.5 お客様の声 -->
+  <section class="bg-surface">
+    <div class="mx-auto max-w-6xl px-6 py-20">
+      <div class="reveal text-center">
+        <p class="font-display text-sm font-semibold uppercase tracking-widest text-blue-deep">
+          Voice
+        </p>
+        <h2 class="mt-3 font-display text-3xl font-bold text-ink">お客様の声</h2>
+        <div class="mx-auto mt-4 h-1 w-12 rounded-full bg-green-deep"></div>
+      </div>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          voices.map((v) => (
+            <figure class="rounded-2xl border border-border bg-base p-8">
+              <blockquote class="leading-relaxed text-ink-soft">「{v.text}」</blockquote>
+              <figcaption class="mt-4 text-sm font-semibold text-ink">
+                {v.name} <span class="font-normal text-ink-soft">/ {v.role}</span>
+              </figcaption>
+            </figure>
+          ))
+        }
+      </div>
     </div>
   </section>
 
