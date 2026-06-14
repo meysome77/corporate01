@@ -1,0 +1,104 @@
+---
+// トップページのヒーロー。
+// 複数の動画を背景に重ね、一定間隔でクロスフェード（透明度切替）する
+// 「背景動画スライドショー」。動画は public/videos/ に置く。
+// 無い間は背景グラデーションが見える（崩れない設計）。
+const videos = [
+  '/videos/hero-1.mp4',
+  '/videos/hero-2.mp4',
+  '/videos/hero-3.mp4',
+];
+---
+
+<section
+  class="relative isolate overflow-hidden bg-gradient-to-br from-blue-tint via-base to-green-tint"
+>
+  <!-- 背景動画を重ねて配置。最初の1本だけ表示(opacity-100)、他は透明(opacity-0)。
+       transition-opacity + duration-1000 でフェードする。 -->
+  <div class="absolute inset-0 -z-20">
+    {
+      videos.map((src, i) => (
+        <video
+          data-hero-video
+          class:list={[
+            'absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 motion-reduce:hidden',
+            i === 0 ? 'opacity-100' : 'opacity-0',
+          ]}
+          muted
+          loop
+          playsinline
+          preload={i === 0 ? 'auto' : 'metadata'}
+          poster="/images/hero-poster.jpg"
+        >
+          <source src={src} type="video/mp4" />
+        </video>
+      ))
+    }
+  </div>
+
+  <!-- 可読性オーバーレイ: 背景が動画でも文字が読めるよう薄くベージュを重ねる -->
+  <div class="absolute inset-0 -z-10 bg-base/40"></div>
+
+  <div class="mx-auto max-w-6xl px-6 py-28 md:py-40">
+    <p
+      class="font-display text-sm font-semibold uppercase tracking-widest text-blue-deep"
+    >
+      Total Fitness Club
+    </p>
+    <h1
+      class="mt-4 max-w-2xl font-display text-4xl font-bold leading-tight text-ink md:text-6xl"
+    >
+      体を動かす習慣が、<br />毎日を少し変えていく。
+    </h1>
+    <p class="mt-6 max-w-xl text-lg text-ink-soft">
+      初心者も、久しぶりの人も。あなたのペースで続けられる地域のフィットネスクラブ。まずは気軽に体験から始めましょう。
+    </p>
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href="/trial"
+        class="rounded-full bg-blue-deep px-7 py-3.5 text-base font-semibold text-white transition hover:opacity-90"
+      >
+        無料体験を申し込む
+      </a>
+      <a
+        href="/programs"
+        class="rounded-full border border-border bg-base/70 px-7 py-3.5 text-base font-semibold text-ink transition hover:bg-blue-tint"
+      >
+        プログラムを見る
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+  // 背景動画スライドショーの制御。
+  const vids = Array.from(
+    document.querySelectorAll<HTMLVideoElement>('[data-hero-video]')
+  );
+  // 「動きを減らす」設定の人には自動切替・自動再生をしない（配慮）。
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (vids.length > 0 && !reduce) {
+    let idx = 0;
+    vids[0].play?.();
+
+    if (vids.length > 1) {
+      // 6秒表示 + 1秒フェード = 7秒ごとに次の動画へ
+      window.setInterval(() => {
+        const prev = vids[idx];
+        idx = (idx + 1) % vids.length;
+        const next = vids[idx];
+        next.currentTime = 0;
+        next.play?.();
+        vids.forEach((v, i) => {
+          v.classList.toggle('opacity-100', i === idx);
+          v.classList.toggle('opacity-0', i !== idx);
+        });
+        // フェードが終わってから前の動画を停止（負荷を下げる）
+        window.setTimeout(() => {
+          if (prev !== next) prev.pause?.();
+        }, 1000);
+      }, 7000);
+    }
+  }
+</script>

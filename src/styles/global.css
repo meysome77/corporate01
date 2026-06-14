@@ -1,1 +1,32 @@
 @import "tailwindcss";
+
+/* =====================================================================
+   デザイントークン
+   このサイトの「色」と「フォント」の定義元。
+   ここで決めた値が bg-base / text-ink / font-display などの
+   Tailwind ユーティリティとして全ページで使えるようになる。
+   ===================================================================== */
+@theme {
+  /* --- ベース（背景）: ホワイト寄りのベージュ --- */
+  --color-base: #faf8f3; /* ページ全体の背景 */
+  --color-surface: #f3efe6; /* カードなど一段乗せる面 */
+  --color-border: #e7e0d2; /* 区切り線・枠 */
+
+  /* --- テキスト --- */
+  --color-ink: #3d3b36; /* 本文（真っ黒でなく温かみのある濃グレー） */
+  --color-ink-soft: #6b675e; /* 補助テキスト */
+
+  /* --- アクセント: 薄い青 --- */
+  --color-blue: #8cb7d6; /* 淡い青（面・装飾用） */
+  --color-blue-deep: #4f8bb3; /* ボタン等。白文字が読めるよう濃いめ */
+  --color-blue-tint: #e7f0f6; /* ごく薄い青の背景 */
+
+  /* --- アクセント: 薄い緑 --- */
+  --color-green: #9dc6a6; /* 淡い緑 */
+  --color-green-deep: #5d9a6c; /* ボタン等。白文字用に濃いめ */
+  --color-green-tint: #e8f1e9; /* ごく薄い緑の背景 */
+
+  /* --- フォント --- */
+  --font-sans: "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Poppins", "Noto Sans JP", sans-serif;
+}
