@@ -27,10 +27,10 @@ const videos = [
           muted
           loop
           playsinline
-          preload={i === 0 ? 'auto' : 'metadata'}
-          poster="/images/hero-poster.jpg"
+          preload="none"
+          poster="/images/hero-poster.webp"
         >
-          <source src={src} type="video/mp4" />
+          <source data-src={src} type="video/mp4" />
         </video>
       ))
     }
@@ -78,7 +78,20 @@ const videos = [
   // 「動きを減らす」設定の人には自動切替・自動再生をしない（配慮）。
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  if (vids.length > 0 && !reduce) {
+  // ページの主要描画（テキスト・poster）が終わってから動画を読み込む。
+  // → LCP を軽い要素にして表示速度を改善する。
+  function startHero() {
+    // 遅延していた動画 src を設定して読み込む
+    vids.forEach((v) => {
+      const s = v.querySelector('source');
+      if (s && s.dataset.src && !s.src) {
+        s.src = s.dataset.src;
+        v.load();
+      }
+    });
+
+    if (vids.length === 0 || reduce) return;
+
     let idx = 0;
     vids[0].play?.();
 
@@ -101,4 +114,8 @@ const videos = [
       }, 7000);
     }
   }
+
+  // 主要描画の完了後に動画ロードを開始
+  if (document.readyState === 'complete') startHero();
+  else window.addEventListener('load', startHero);
 </script>

@@ -48,7 +48,7 @@ const ogImage = new URL(image, Astro.site);
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Poppins:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -56,9 +56,9 @@ const ogImage = new URL(image, Astro.site);
   </head>
   <body class="flex min-h-screen flex-col bg-base font-sans text-ink antialiased">
     <Header />
-    <div class="flex-1">
+    <main class="flex-1">
       <slot />
-    </div>
+    </main>
     <Footer />
     <script>
       // スクロールで画面に入った .reveal 要素をフェードイン表示する

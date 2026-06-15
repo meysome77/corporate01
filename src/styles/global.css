@@ -15,21 +15,22 @@
 
   /* --- テキスト --- */
   --color-ink: #3d3b36; /* 本文（真っ黒でなく温かみのある濃グレー） */
-  --color-ink-soft: #6b675e; /* 補助テキスト */
+  --color-ink-soft: #5d594f; /* 補助テキスト（AA コントラスト確保のため濃いめ） */
 
   /* --- アクセント: 薄い青 --- */
   --color-blue: #8cb7d6; /* 淡い青（面・装飾用） */
-  --color-blue-deep: #4f8bb3; /* ボタン等。白文字が読めるよう濃いめ */
+  --color-blue-deep: #265d7e; /* ボタン等＋薄背景上の文字。AA コントラスト確保のため濃いめ */
   --color-blue-tint: #d6e7f3; /* 薄い青の背景（はっきりめ） */
 
   /* --- アクセント: 薄い緑 --- */
   --color-green: #8cc098; /* 淡い緑（少し色味を強めに） */
-  --color-green-deep: #4f9560; /* ボタン等。白文字用に濃いめ */
+  --color-green-deep: #2f7048; /* ボタン等＋薄背景上の文字。AA コントラスト確保のため濃いめ */
   --color-green-tint: #d2ecd9; /* 薄い緑の背景（はっきりめ） */
 
   /* --- フォント --- */
-  --font-sans: "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Poppins", "Noto Sans JP", sans-serif;
+  /* 本文は端末標準の日本語フォント（Webフォントを読まず高速）。見出し英字のみ Poppins。 */
+  --font-sans: ui-sans-serif, system-ui, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", Meiryo, sans-serif;
+  --font-display: "Poppins", ui-sans-serif, system-ui, "Hiragino Sans", Meiryo, sans-serif;
 }
 
 /* スクロールで要素をふわっと表示。
